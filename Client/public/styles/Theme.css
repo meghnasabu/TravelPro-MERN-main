@@ -1,0 +1,24 @@
+:root {
+  --bg: #0b1220;
+  --surface: #111b2e;
+  --surface2: #0e1728;
+  --divider: rgba(255, 255, 255, 0.1);
+
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.65);
+
+  --primary: #6d5ef6;
+  --primaryHover: #5b4ef0;
+  --primaryLight: rgba(109, 94, 246, 0.16);
+
+  --danger: #ef4444;
+  --dangerHover: #dc2626;
+  --dangerLight: rgba(239, 68, 68, 0.14);
+
+  --success: #22c55e;
+  --successLight: rgba(34, 197, 94, 0.14);
+
+  --shadowSm: 0 6px 14px rgba(0, 0, 0, 0.25);
+  --shadowLg: 0 12px 28px rgba(0, 0, 0, 0.38);
+  --shadowXl: 0 18px 44px rgba(0, 0, 0, 0.52);
+}

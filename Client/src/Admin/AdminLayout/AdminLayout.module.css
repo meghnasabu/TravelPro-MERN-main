@@ -1,0 +1,22 @@
+/* AdminLayout.module.css */
+.page {
+  min-height: 100vh;
+  background: #0b1220; /* same as sidebar dark */
+}
+
+.layout {
+  display: flex;
+}
+
+/* main area */
+.main {
+  flex: 1;
+  min-height: 100vh;
+  padding: 28px 24px;
+  background: #0b1220;
+}
+
+/* desktop sidebar space (if sidebar width is 280px change it) */
+.desktopShift {
+  margin-left: 280px; /* <-- match your Sidebar width */
+}

@@ -1,0 +1,352 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --ink: #111111;
+    --paper: #f8f5f1;
+    --accent: #c8a46b;
+    --accent-soft: rgba(200, 164, 107, 0.14);
+    --muted: #4f4943;
+    --muted-soft: #7f776f;
+    --border: rgba(17, 17, 17, 0.08);
+    --border-strong: rgba(17, 17, 17, 0.14);
+    --shadow-soft: 0 10px 24px rgba(0, 0, 0, 0.06);
+    --shadow-medium: 0 18px 42px rgba(0, 0, 0, 0.12);
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    font-family: 'DM Sans', sans-serif;
+    background: rgba(248, 245, 241, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(17, 17, 17, 0.05);
+    transition: all 0.3s ease;
+}
+
+.scrolled {
+    background: rgba(248, 245, 241, 0.99);
+    box-shadow: var(--shadow-soft);
+}
+
+.container {
+    max-width: 1440px;
+    margin: 0 auto;
+    min-height: 84px;
+    padding: 0 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem;
+}
+
+.left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
+}
+
+.sidebarToggle {
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.95);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding: 0 12px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.05);
+}
+
+.sidebarToggle:hover {
+    background: #ffffff;
+    transform: translateY(-1px);
+    border-color: var(--border-strong);
+}
+
+.sidebarToggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    border-radius: 10px;
+    background: var(--ink);
+}
+
+.sidebarToggle span:nth-child(2) {
+    width: 15px;
+}
+
+.logo {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.logoMark {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #111111, #2d2d2d);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.75rem;
+    font-style: italic;
+    font-weight: 700;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+    flex-shrink: 0;
+}
+
+.logoText {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+}
+
+.logoTitle {
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.17em;
+    color: var(--ink);
+}
+
+.logoSub {
+    margin-top: 0.18rem;
+    font-size: 0.64rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted-soft);
+}
+
+.right {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.link,
+.dropdownBtn {
+    text-decoration: none;
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.82rem 1rem;
+    font-size: 0.79rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.link:hover,
+.dropdownBtn:hover {
+    color: var(--ink);
+    background: #ffffff;
+    transform: translateY(-1px);
+    border-color: var(--border-strong);
+}
+
+.label {
+    color: #3f3934;
+    font-weight: 700;
+}
+
+.icon {
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.active {
+    color: var(--ink) !important;
+    background: #ffffff !important;
+    border-color: rgba(17, 17, 17, 0.1) !important;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+}
+
+.dropdown {
+    position: relative;
+}
+
+.dropdownBtn {
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.arrow {
+    font-size: 0.85rem;
+    color: #5a544d;
+    transition: transform 0.25s ease;
+    line-height: 1;
+}
+
+.arrowOpen {
+    transform: rotate(180deg);
+}
+
+.dropdownMenu {
+    position: absolute;
+    top: calc(100% + 0.65rem);
+    right: 0;
+    min-width: 240px;
+    background: rgba(255, 255, 255, 0.99);
+    border: 1px solid rgba(17, 17, 17, 0.08);
+    border-radius: 18px;
+    box-shadow: var(--shadow-medium);
+    padding: 0.55rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    animation: dropdownFade 0.2s ease;
+}
+
+.dropdownItem {
+    text-decoration: none;
+    color: #423c36;
+    padding: 0.9rem 0.95rem;
+    border-radius: 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.dropdownItem:hover {
+    color: var(--ink);
+    background: rgba(17, 17, 17, 0.04);
+}
+
+.itemIcon {
+    width: 20px;
+    display: inline-flex;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.activeItem {
+    color: var(--ink);
+    background: var(--accent-soft);
+}
+
+@keyframes dropdownFade {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 1200px) {
+    .container {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+    }
+
+    .left {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .right {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .dropdownMenu {
+        left: 0;
+        right: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+
+    .logoSub {
+        display: none;
+    }
+
+    .logoTitle {
+        font-size: 0.78rem;
+        letter-spacing: 0.14em;
+    }
+
+    .link,
+    .dropdownBtn {
+        padding: 0.75rem 0.9rem;
+        font-size: 0.76rem;
+    }
+
+    .dropdownMenu {
+        min-width: 220px;
+    }
+}
+
+@media (max-width: 480px) {
+    .sidebarToggle {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+    }
+
+    .logoMark {
+        width: 42px;
+        height: 42px;
+        font-size: 1.45rem;
+    }
+
+    .logoTitle {
+        font-size: 0.72rem;
+    }
+
+    .right {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .link,
+    .dropdownBtn {
+        width: 100%;
+        border-radius: 16px;
+        justify-content: space-between;
+    }
+
+    .dropdown {
+        width: 100%;
+    }
+
+    .dropdownMenu {
+        position: static;
+        margin-top: 0.45rem;
+        width: 100%;
+        min-width: auto;
+    }
+}

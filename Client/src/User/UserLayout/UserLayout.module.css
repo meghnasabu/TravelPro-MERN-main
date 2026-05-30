@@ -1,0 +1,22 @@
+/* Full Page Background */
+.wrapper {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f6f9fc, #eef1f7);
+}
+
+/* Container */
+.container {
+  display: flex;
+}
+
+/* Main Content Area */
+.main {
+  flex: 1;
+  padding: 120px 40px 40px 40px; /* space for fixed navbar */
+  transition: all 0.3s ease;
+}
+
+/* If sidebar opens (future ready) */
+.shift {
+  margin-left: 250px;
+}

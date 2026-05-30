@@ -1,0 +1,415 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --ink: #111111;
+    --paper: #f8f5f1;
+    --paper-2: #f2ede7;
+    --accent: #c8a46b;
+    --muted: #5f5952;
+    --muted-2: #8b847b;
+    --border: rgba(17, 17, 17, 0.08);
+    --border-strong: rgba(17, 17, 17, 0.16);
+    --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.06);
+    --shadow-medium: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* ---------- NAVBAR ---------- */
+.navbar {
+    font-family: 'DM Sans', sans-serif;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(248, 245, 241, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(17, 17, 17, 0.04);
+    transition: all 0.3s ease;
+}
+
+.scrolled {
+    background: rgba(248, 245, 241, 0.98);
+    box-shadow: var(--shadow-soft);
+}
+
+.navContainer {
+    max-width: 1280px;
+    margin: 0 auto;
+    height: 82px;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+/* ---------- LOGO ---------- */
+.logo {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+    flex-shrink: 0;
+}
+
+.logoMark {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #111111, #2e2e2e);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.logoMark::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border-radius: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.logoMark span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1;
+    position: relative;
+    z-index: 1;
+}
+
+.logoText {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.logoName {
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.logoSub {
+    margin-top: 0.15rem;
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+}
+
+/* ---------- CENTER NAV ---------- */
+.navLinks {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(17, 17, 17, 0.08);
+    border-radius: 999px;
+    padding: 0.42rem;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.8),
+        0 6px 18px rgba(0, 0, 0, 0.04);
+    min-width: 470px;
+}
+
+.link {
+    text-decoration: none;
+    color: #5d5650;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 0.82rem 1.2rem;
+    border-radius: 999px;
+    transition: all 0.25s ease;
+    position: relative;
+    white-space: nowrap;
+}
+
+.link:hover {
+    color: var(--ink);
+    background: rgba(17, 17, 17, 0.04);
+}
+
+.activeLink {
+    color: var(--ink);
+    background: #ffffff;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.linkContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.linkDot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0;
+    transform: scale(0.4);
+    transition: all 0.25s ease;
+}
+
+.link:hover .linkDot,
+.activeLink .linkDot {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.activeLink .linkDot {
+    background: var(--ink);
+}
+
+/* ---------- RIGHT SIDE ---------- */
+.authLinks {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-shrink: 0;
+}
+
+.authDivider {
+    width: 1px;
+    height: 24px;
+    background: linear-gradient(to bottom, transparent, var(--border-strong), transparent);
+    margin-right: 0.1rem;
+}
+
+.registerLink {
+    text-decoration: none;
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.82rem 1.15rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: all 0.25s ease;
+}
+
+.registerLink:hover {
+    background: #ffffff;
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+}
+
+.loginLink {
+    text-decoration: none;
+    color: #ffffff;
+    background: linear-gradient(135deg, #111111, #2a2a2a);
+    border-radius: 999px;
+    padding: 0.84rem 1.3rem;
+    box-shadow: var(--shadow-medium);
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.loginLink::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #d8b57b, #f0d29b);
+    transform: translateX(-102%);
+    transition: transform 0.32s ease;
+}
+
+.loginLink:hover::before {
+    transform: translateX(0);
+}
+
+.loginLink:hover {
+    color: var(--ink);
+    transform: translateY(-1px);
+}
+
+.loginInner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.loginArrow {
+    font-style: normal;
+    transition: transform 0.25s ease;
+}
+
+.loginLink:hover .loginArrow {
+    transform: translateX(4px);
+}
+
+/* ---------- HAMBURGER ---------- */
+.hamburger {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.72);
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    transition: all 0.25s ease;
+}
+
+.hamburger:hover {
+    background: #ffffff;
+}
+
+.hamburger span {
+    width: 18px;
+    height: 2px;
+    background: var(--ink);
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    transform-origin: center;
+}
+
+.hamburger span:nth-child(2) {
+    width: 13px;
+    margin-left: auto;
+}
+
+.hamburgerOpen span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.hamburgerOpen span:nth-child(2) {
+    opacity: 0;
+    width: 0;
+}
+
+.hamburgerOpen span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1100px) {
+    .navContainer {
+        gap: 1rem;
+    }
+
+    .navLinks {
+        min-width: auto;
+    }
+
+    .link {
+        padding: 0.78rem 0.95rem;
+        font-size: 0.72rem;
+    }
+
+    .logoSub {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .authLinks {
+        display: none;
+    }
+
+    .navLinks {
+        display: none;
+        position: absolute;
+        top: 86px;
+        left: 16px;
+        right: 16px;
+        min-width: auto;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 0.4rem;
+        border-radius: 24px;
+        padding: 1rem;
+        background: rgba(248, 245, 241, 0.98);
+        border: 1px solid rgba(17, 17, 17, 0.08);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .open {
+        display: flex;
+        animation: slideDown 0.25s ease;
+    }
+
+    .link {
+        width: 100%;
+        padding: 1rem 1rem;
+        border-radius: 16px;
+        color: var(--ink);
+        background: transparent;
+    }
+
+    .linkContent {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .activeLink {
+        background: white;
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-8px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .navContainer {
+        height: 76px;
+        padding: 0 1rem;
+    }
+
+    .logoMark {
+        width: 44px;
+        height: 44px;
+    }
+
+    .logoName {
+        font-size: 0.78rem;
+        letter-spacing: 0.22em;
+    }
+
+    .navLinks {
+        top: 80px;
+        left: 12px;
+        right: 12px;
+        padding: 0.9rem;
+    }
+}

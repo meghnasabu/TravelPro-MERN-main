@@ -1,0 +1,100 @@
+.page {
+    min-height: 100vh;
+    width: 100%;
+    background: linear-gradient(135deg, #17252A, #2B7A7B);
+    padding: 60px 30px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+/* Card */
+.card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 600px;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+}
+
+.title {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 600;
+    color: #17252A;
+    margin-bottom: 30px;
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+}
+
+.inputGroup label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 6px;
+}
+
+.inputGroup input,
+.inputGroup select {
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1.6px solid #d1d5db;
+    background: #f9fafb;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.inputGroup input:focus,
+.inputGroup select:focus {
+    outline: none;
+    border-color: #2B7A7B;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(43,122,123,0.25);
+}
+
+/* Buttons */
+.buttonGroup {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.submitBtn {
+    flex: 1;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #17252A, #2B7A7B);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.submitBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px rgba(43,122,123,0.45);
+}
+
+.cancelBtn {
+    flex: 1;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1.5px solid #2B7A7B;
+    background: transparent;
+    color: #2B7A7B;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.cancelBtn:hover {
+    background: #2B7A7B;
+    color: white;
+}

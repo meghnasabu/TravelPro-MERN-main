@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --ink: #111111;
+  --paper: #f8f5f1;
+  --accent: #c8a46b;
+  --accent-soft: rgba(200,164,107,0.14);
+  --muted: #4f4943;
+  --border: rgba(17,17,17,0.08);
+  --shadow-soft: 0 10px 24px rgba(0,0,0,0.06);
+}
+
+.page{
+  padding:40px;
+  background:var(--paper);
+  font-family:'DM Sans',sans-serif;
+}
+
+/* HERO */
+
+.hero{
+  text-align:center;
+  padding:60px 40px;
+  background:white;
+  border-radius:20px;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow-soft);
+  margin-bottom:50px;
+}
+
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:40px;
+  color:var(--ink);
+  margin-bottom:10px;
+}
+
+.hero p{
+  font-size:16px;
+  color:#6b625a;
+  letter-spacing:0.04em;
+}
+
+/* MOTIVATION */
+
+.motivation{
+  margin-bottom:50px;
+}
+
+.motivation h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:30px;
+  margin-bottom:20px;
+  color:var(--ink);
+}
+
+.motivationGrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:25px;
+}
+
+.motivationCard{
+  background:white;
+  padding:25px;
+  border-radius:18px;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow-soft);
+  transition:0.3s;
+}
+
+.motivationCard:hover{
+  transform:translateY(-4px);
+}
+
+.motivationCard h3{
+  font-size:18px;
+  margin-bottom:8px;
+}
+
+.motivationCard p{
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* SECTIONS */
+
+.section{
+  margin-top:60px;
+}
+
+.section h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:30px;
+  color:var(--ink);
+}
+
+/* GRID */
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+  margin-top:25px;
+}
+
+/* CARD */
+
+.card{
+  background:white;
+  border-radius:20px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow-soft);
+  transition:0.3s;
+  text-align:center;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+}
+
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+
+.card h3{
+  font-size:18px;
+  margin:12px 0 5px;
+}
+
+.card p{
+  font-size:14px;
+  color:var(--muted);
+}
+
+/* BUTTON */
+
+.btn{
+  margin-top:12px;
+  padding:10px 18px;
+  border:none;
+  border-radius:999px;
+  background:var(--accent);
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn:hover{
+  background:#b69259;
+}

@@ -1,0 +1,396 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --ink: #111111;
+    --paper: #f8f5f1;
+    --paper-2: #f2ede7;
+    --accent: #c8a46b;
+    --accent-light: #e4c891;
+    --muted: #6b645c;
+    --muted-2: #928980;
+    --line: rgba(17, 17, 17, 0.08);
+    --line-strong: rgba(17, 17, 17, 0.16);
+    --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.08);
+    --shadow-strong: 0 18px 50px rgba(0, 0, 0, 0.14);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.page {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    padding: 2rem;
+    padding-top: 7rem;
+    font-family: 'DM Sans', sans-serif;
+  
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to right, rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.25;
+    pointer-events: none;
+}
+
+.wrapper {
+    position: relative;
+    z-index: 2;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 2rem 1rem;
+    background: rgba(255, 255, 255, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-soft);
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 0.95rem;
+    border-radius: 999px;
+    background: rgba(200, 164, 107, 0.12);
+    color: #7a5d2e;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(200, 164, 107, 0.24);
+}
+
+.title {
+    margin: 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: #111111;
+    line-height: 1.1;
+}
+
+.subtitle {
+    max-width: 760px;
+    margin: 1rem auto 1.5rem;
+    color: #5f5952;
+    font-size: 1rem;
+    line-height: 1.8;
+    font-weight: 500;
+}
+
+.topActions {
+    display: flex;
+    justify-content: center;
+}
+
+.backBtn {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0.9rem 1.25rem;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #111111, #2b2b2b);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18);
+    transition: all 0.28s ease;
+}
+
+.backBtn:hover {
+    transform: translateY(-2px);
+}
+
+.locationGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+.locationCard {
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.58);
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: var(--shadow-strong);
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    position: relative;
+}
+
+.locationCard::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 30px;
+    padding: 1px;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.7),
+        rgba(200, 164, 107, 0.35),
+        rgba(255, 255, 255, 0.45)
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+.imageSection {
+    position: relative;
+    min-height: 100%;
+}
+
+.locationImage {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.imageOverlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(17, 17, 17, 0.25), rgba(17, 17, 17, 0.04));
+}
+
+.locationBadge {
+    position: absolute;
+    left: 18px;
+    bottom: 18px;
+    background: rgba(255, 255, 255, 0.94);
+    color: #111111;
+    padding: 0.7rem 1rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+.locationContent {
+    padding: 2rem;
+    color: #111111;
+}
+
+.locationName {
+    margin: 0 0 0.65rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #111111;
+}
+
+.locationPlace {
+    margin: 0 0 1rem;
+    color: #7a5d2e;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.locationDesc {
+    margin: 0 0 1.4rem;
+    color: #5f5952;
+    font-size: 0.97rem;
+    line-height: 1.8;
+    font-weight: 500;
+}
+
+.infoBlock {
+    margin-top: 1.5rem;
+}
+
+.sectionTitle {
+    margin: 0 0 1rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    color: #111111;
+    font-weight: 700;
+}
+
+.infoText {
+    margin: 0;
+    color: #5f5952;
+    font-size: 0.96rem;
+    line-height: 1.8;
+    font-weight: 500;
+}
+
+.activitiesGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.activityCard {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+}
+
+.activityImage {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.activityContent {
+    padding: 1rem;
+}
+
+.activityName {
+    margin: 0 0 0.5rem;
+    color: #111111;
+    font-size: 1.02rem;
+    font-weight: 700;
+}
+
+.activityDetails {
+    margin: 0;
+    color: #5f5952;
+    font-size: 0.92rem;
+    line-height: 1.7;
+}
+
+.galleryGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+}
+
+.galleryImage {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: var(--shadow-soft);
+}
+
+.emptyState {
+    text-align: center;
+    padding: 4rem 1.5rem;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    box-shadow: var(--shadow-soft);
+}
+
+.emptyState h3 {
+    margin: 0 0 0.6rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    color: #111111;
+}
+
+.emptyState p {
+    margin: 0;
+    color: #5f5952;
+    font-size: 0.95rem;
+}
+
+@media (max-width: 1100px) {
+    .locationCard {
+        grid-template-columns: 1fr;
+    }
+
+    .imageSection {
+        height: 320px;
+    }
+
+    .activitiesGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .galleryGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .page {
+        padding: 1.25rem;
+        padding-top: 6rem;
+    }
+
+    .hero {
+        padding: 1.5rem 1rem;
+        border-radius: 24px;
+    }
+
+    .title {
+        font-size: 2.3rem;
+    }
+
+    .subtitle {
+        font-size: 0.94rem;
+    }
+
+    .locationContent {
+        padding: 1.4rem 1rem;
+    }
+
+    .locationName {
+        font-size: 2rem;
+    }
+
+    .galleryGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .galleryImage {
+        height: 220px;
+    }
+}
+
+@media (max-width: 480px) {
+    .page {
+        padding: 1rem;
+        padding-top: 5.5rem;
+    }
+
+    .title {
+        font-size: 2rem;
+    }
+
+    .locationName {
+        font-size: 1.8rem;
+    }
+
+    .sectionTitle {
+        font-size: 1.45rem;
+    }
+
+    .imageSection {
+        height: 240px;
+    }
+
+    .locationBadge {
+        left: 12px;
+        bottom: 12px;
+        font-size: 0.74rem;
+        padding: 0.6rem 0.85rem;
+    }
+}

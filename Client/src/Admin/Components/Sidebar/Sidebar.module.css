@@ -1,0 +1,229 @@
+/* ========= SIDEBAR (Fixed under Navbar) ========= */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 72px;
+  width: 280px;
+  height: calc(100vh - 72px);
+
+  background: var(--bg);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+
+  padding: 16px 12px;
+  overflow: hidden;
+
+  transform: translateX(-290px);
+  transition: transform 0.28s ease;
+}
+
+.open {
+  transform: translateX(0);
+}
+
+/* ========= HEADER ========= */
+.sidebarHeader {
+  padding: 4px 6px 14px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brandCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 12px;
+  border-radius: 16px;
+
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+.brandAvatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  color: white;
+
+  background: var(--gradBrand);
+  box-shadow: 0 8px 18px rgba(99, 102, 241, 0.35);
+}
+
+.brandText {
+  flex: 1;
+  min-width: 0;
+}
+
+.brandTitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.brandSub {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ========= MENU ========= */
+.menuList {
+  list-style: none;
+  padding: 10px 4px;
+  margin: 0;
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* scrollbar */
+.menuList::-webkit-scrollbar {
+  width: 10px;
+}
+.menuList::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.25);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+.menuItem {
+  margin: 8px 0;
+}
+
+.menuLink {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 12px 12px;
+  border-radius: 16px;
+  text-decoration: none;
+
+  color: rgba(255, 255, 255, 0.82);
+  background: transparent;
+
+  border: 1px solid transparent;
+  transition: 0.25s ease;
+}
+
+/* left indicator */
+.menuLink::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 18px;
+  border-radius: 999px;
+  background: transparent;
+  opacity: 0;
+  transition: 0.25s ease;
+}
+
+.menuLink:hover {
+  background: rgba(99, 102, 241, 0.16);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.menuLink:hover::before {
+  background: #6366f1;
+  opacity: 1;
+}
+
+.emoji {
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+
+  display: grid;
+  place-items: center;
+
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 16px;
+}
+
+.menuText {
+  font-size: 14px;
+  font-weight: 700;
+  flex: 1;
+}
+
+/* ========= ACTIVE ========= */
+.active {
+  background: var(--gradBrand);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 10px 22px rgba(99, 102, 241, 0.35);
+}
+
+.active::before {
+  background: rgba(255, 255, 255, 0.92);
+  opacity: 1;
+}
+
+.active .emoji {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.activeDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.55);
+}
+
+/* ========= FOOTER ========= */
+.sidebarFooter {
+  padding: 12px 8px 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebarFooter p {
+  margin: 0;
+  font-size: 12px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* ========= OVERLAY (Mobile) ========= */
+.overlay {
+  position: fixed;
+  top: 72px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  z-index: 999;
+}
+
+/* ========= RESPONSIVE ========= */
+@media (max-width: 768px) {
+  .sidebar {
+    top: 64px;
+    height: calc(100vh - 64px);
+  }
+
+  .overlay {
+    top: 64px;
+  }
+}

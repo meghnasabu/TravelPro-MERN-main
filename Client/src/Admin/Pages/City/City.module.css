@@ -1,0 +1,119 @@
+.page {
+    width: 100%;
+    min-height: 100%;
+
+    background: linear-gradient(135deg, #17252A, #2B7A7B);
+
+    padding: 50px 30px;   /* Normal spacing inside the page */
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+
+    font-family: "Inter", "Segoe UI", sans-serif;
+    box-sizing: border-box;
+}
+
+/* Form */
+.card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 500px;
+    padding: 35px 40px;
+    border-radius: 18px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+}
+
+.title {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 600;
+    color: #17252A;
+    margin-bottom: 25px;
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+}
+
+.inputGroup label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 6px;
+}
+
+/* Input & Select */
+.inputGroup input,
+.inputGroup select {
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1.6px solid #d1d5db;
+    background: #f9fafb;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.inputGroup input:focus,
+.inputGroup select:focus {
+    outline: none;
+    border-color: #2B7A7B;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(43,122,123,0.25);
+}
+
+/* Button */
+.submitBtn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #17252A, #2B7A7B);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.submitBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px rgba(43,122,123,0.45);
+}
+
+/* Table */
+.tableCard {
+    background: #ffffff;
+    width: 100%;
+    max-width: 850px;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+}
+
+.tableTitle {
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #17252A;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th {
+    padding: 14px;
+    text-align: left;
+    background: #f0fdfa;
+    color: #17252A;
+    font-size: 14px;
+}
+
+.table td {
+    padding: 14px;
+    border-top: 1px solid #e5e7eb;
+}

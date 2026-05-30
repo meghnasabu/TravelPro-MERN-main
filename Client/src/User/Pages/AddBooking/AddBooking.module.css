@@ -1,0 +1,424 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --ink: #111111;
+    --paper: #f8f5f1;
+    --paper-2: #f2ede7;
+    --accent: #c8a46b;
+    --accent-light: #e4c891;
+    --muted: #6b645c;
+    --muted-2: #928980;
+    --line: rgba(17, 17, 17, 0.08);
+    --line-strong: rgba(17, 17, 17, 0.16);
+    --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.08);
+    --shadow-strong: 0 18px 50px rgba(0, 0, 0, 0.14);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.page {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    padding: 2rem;
+    padding-top: 7rem;
+    font-family: 'DM Sans', sans-serif;
+   
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to right, rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.25;
+    pointer-events: none;
+}
+
+.wrapper {
+    position: relative;
+    z-index: 2;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.card {
+    display: grid;
+    grid-template-columns: 430px 1fr;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.58);
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow: var(--shadow-strong);
+    position: relative;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 32px;
+    padding: 1px;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.7),
+        rgba(200, 164, 107, 0.35),
+        rgba(255, 255, 255, 0.45)
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+.leftPanel {
+    background: linear-gradient(180deg, rgba(17, 17, 17, 0.96), rgba(42, 42, 42, 0.92));
+    color: #ffffff;
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.leftPanel::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    top: -50px;
+    right: -40px;
+    background: rgba(200, 164, 107, 0.14);
+    border-radius: 50%;
+    filter: blur(8px);
+}
+
+.leftPanel::after {
+    content: "";
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    bottom: -40px;
+    left: -30px;
+    background: rgba(228, 200, 145, 0.1);
+    border-radius: 50%;
+    filter: blur(10px);
+}
+
+.badge {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 0.95rem;
+    border-radius: 999px;
+    background: rgba(200, 164, 107, 0.16);
+    color: #f1d8ac;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.3rem;
+    border: 1px solid rgba(200, 164, 107, 0.22);
+}
+
+.title {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #ffffff;
+}
+
+.subtitle {
+    position: relative;
+    z-index: 1;
+    margin: 1rem 0 1.8rem;
+    font-size: 0.96rem;
+    color: rgba(255, 255, 255, 0.76);
+    line-height: 1.8;
+}
+
+.infoBox {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.infoItem {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    padding: 1rem 1rem;
+}
+
+.infoLabel {
+    display: block;
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(241, 216, 172, 0.8);
+    margin-bottom: 0.45rem;
+    font-weight: 700;
+}
+
+.infoValue {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #ffffff;
+    word-break: break-word;
+}
+
+.backBtn {
+    position: relative;
+    z-index: 1;
+    width: fit-content;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 50px;
+    padding: 0.85rem 1.2rem;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: all 0.25s ease;
+}
+
+.backBtn:hover {
+    background: rgba(255, 255, 255, 0.18);
+    transform: translateY(-2px);
+}
+
+.rightPanel {
+    padding: 2.6rem 2.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.form {
+    width: 100%;
+    max-width: 520px;
+}
+
+.formHeader {
+    margin-bottom: 1.8rem;
+}
+
+.topBadge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.48rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(200, 164, 107, 0.12);
+    color: #7a5d2e;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(200, 164, 107, 0.24);
+}
+
+.formTitle {
+    margin: 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.3rem;
+    font-weight: 700;
+    color: #111111;
+    line-height: 1.1;
+}
+
+.formText {
+    margin: 0.8rem 0 0;
+    color: #5f5952;
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-bottom: 1.25rem;
+}
+
+.inputGroup label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #111111;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.inputGroup input {
+    width: 100%;
+    height: 58px;
+    padding: 0 1rem;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.9);
+    outline: none;
+    font-size: 0.96rem;
+    color: #111111;
+    transition: all 0.25s ease;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    font-family: 'DM Sans', sans-serif;
+}
+
+.inputGroup input::placeholder {
+    color: #9b9289;
+}
+
+.inputGroup input:focus {
+    border-color: rgba(200, 164, 107, 0.7);
+    box-shadow:
+        0 0 0 4px rgba(200, 164, 107, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    background: #ffffff;
+}
+
+.bookingBtn {
+    width: 100%;
+    height: 58px;
+    margin-top: 0.5rem;
+    border: none;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #111111, #2b2b2b);
+    color: white;
+    cursor: pointer;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.28s ease;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18);
+}
+
+.bookingBtn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--accent), var(--accent-light));
+    transform: translateX(-102%);
+    transition: transform 0.32s ease;
+}
+
+.bookingBtn:hover::before {
+    transform: translateX(0);
+}
+
+.bookingBtn:hover {
+    color: var(--ink);
+    transform: translateY(-2px);
+}
+
+.bookingBtn span {
+    position: relative;
+    z-index: 1;
+}
+
+.arrow {
+    font-size: 1rem;
+    transition: transform 0.25s ease;
+}
+
+.bookingBtn:hover .arrow {
+    transform: translateX(4px);
+}
+
+@media (max-width: 992px) {
+    .card {
+        grid-template-columns: 1fr;
+    }
+
+    .leftPanel {
+        padding: 2rem 1.5rem;
+    }
+
+    .rightPanel {
+        padding: 2rem 1.5rem;
+    }
+
+    .title {
+        font-size: 2.4rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .page {
+        padding: 1.25rem;
+        padding-top: 6rem;
+    }
+
+    .title {
+        font-size: 2.1rem;
+    }
+
+    .formTitle {
+        font-size: 2rem;
+    }
+
+    .rightPanel {
+        padding: 1.6rem 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .page {
+        padding: 1rem;
+        padding-top: 5.5rem;
+    }
+
+    .leftPanel,
+    .rightPanel {
+        padding: 1.4rem 1rem;
+    }
+
+    .title {
+        font-size: 1.85rem;
+    }
+
+    .formTitle {
+        font-size: 1.7rem;
+    }
+
+    .inputGroup input,
+    .bookingBtn {
+        height: 54px;
+    }
+
+    .backBtn {
+        width: 100%;
+        justify-content: center;
+    }
+}
